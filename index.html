@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pour Hadjer</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+body{
+    height:100vh;
+    background: linear-gradient(135deg, #1f1c2c, #928dab);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    color:white;
+    overflow:hidden;
+}
+
+.container{
+    text-align:center;
+    max-width:700px;
+    padding:40px;
+    background: rgba(0,0,0,0.3);
+    backdrop-filter: blur(10px);
+    border-radius:20px;
+    box-shadow:0 20px 40px rgba(0,0,0,0.4);
+    animation: fadeIn 2s ease forwards;
+}
+
+h1{
+    font-size:2.5rem;
+    font-weight:300;
+    margin-bottom:20px;
+    letter-spacing:2px;
+}
+
+p{
+    font-size:1.2rem;
+    color:#eee;
+    min-height:70px;
+}
+
+button{
+    margin-top:30px;
+    padding:12px 40px;
+    background:transparent;
+    border:1px solid white;
+    color:white;
+    font-size:1rem;
+    letter-spacing:2px;
+    cursor:pointer;
+    transition:0.4s;
+}
+
+button:hover{
+    background:white;
+    color:#1f1c2c;
+    transform:scale(1.1);
+}
+
+@keyframes fadeIn{
+    from{opacity:0; transform:translateY(30px);}
+    to{opacity:1; transform:translateY(0);}
+}
+
+.heart{
+    position:absolute;
+    font-size:20px;
+    animation: floatUp 6s linear infinite;
+    opacity:0.7;
+}
+
+@keyframes floatUp{
+    from{
+        transform:translateY(100vh);
+        opacity:1;
+    }
+    to{
+        transform:translateY(-10vh);
+        opacity:0;
+    }
+}
+
+.finalMessage{
+    position:absolute;
+    top:50%;
+    left:50%;
+    transform:translate(-50%, -50%);
+    font-size:2rem;
+    text-align:center;
+    animation: zoom 2s ease forwards;
+}
+
+@keyframes zoom{
+    from{opacity:0; transform:translate(-50%, -50%) scale(0.5);}
+    to{opacity:1; transform:translate(-50%, -50%) scale(1);}
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>Hadjer</h1>
+    <p id="text"></p>
+    <button onclick="showLove()">Je t'aime</button>
+</div>
+
+<script>
+
+const message = "Depuis que tu es entrée dans ma vie, tout est devenu plus doux. Plus lumineux. Plus vrai. Ce site est petit… mais ce que je ressens pour toi est immense.";
+
+let i = 0;
+function typeWriter(){
+    if(i < message.length){
+        document.getElementById("text").innerHTML += message.charAt(i);
+        i++;
+        setTimeout(typeWriter, 40);
+    }
+}
+typeWriter();
+
+function showLove(){
+
+    document.querySelector(".container").remove();
+
+    for(let i=0;i<80;i++){
+        const heart = document.createElement("div");
+        heart.classList.add("heart");
+        heart.innerHTML = "❤";
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.animationDuration = (Math.random()*3 + 3) + "s";
+        document.body.appendChild(heart);
+    }
+
+    setTimeout(()=>{
+        const final = document.createElement("div");
+        final.classList.add("finalMessage");
+        final.innerHTML = "Hadjer, tu es mon plus beau projet.";
+        document.body.appendChild(final);
+    },1000);
+}
+
+</script>
+
+</body>
+</html>
